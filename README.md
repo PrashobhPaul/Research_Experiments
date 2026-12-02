@@ -16,7 +16,7 @@ Experiments, documents and reading material for my PhD research at Anurag Univer
 
 | Date | Experiment | Question | Status |
 |---|---|---|---|
-| 2026-12-02 | [Trustworthy signals: working model](experiments/2026-12-02_trustworthy-signals/) | How often do a review's stars disagree with its words, and can a simple check catch a source that has failed? | First look, shown to supervisor |
+| 2026-12-02 | [Trustworthy signals: working model](experiments/2026-12-02_trustworthy-signals/) ([live demo](https://eidolon.prashobhpaul.com/research/trustworthy-signals/)) | How often do a review's stars disagree with its words, and can a simple check catch a source that has failed? | First look, shown to supervisor |
 | 2026-12-01 | [Eidolon: losing one knowledge source](experiments/2026-12-01_eidolon-source-loss/) | What did one failed source cost a question-answering system, and did its own checks notice? | Done |
 
 ## Documents

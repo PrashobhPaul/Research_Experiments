@@ -1,6 +1,6 @@
 # Trustworthy signals: working model
 
-**Date:** 2026-12-02 · **Status:** first look, shown to my supervisor · **Demo:** [`demo/2026-12-02_trustworthy-signals-demo.html`](demo/2026-12-02_trustworthy-signals-demo.html) (one self-contained page; download it and open it in a browser)
+**Date:** 2026-12-02 · **Status:** first look, shown to my supervisor · **Demo:** [eidolon.prashobhpaul.com/research/trustworthy-signals](https://eidolon.prashobhpaul.com/research/trustworthy-signals/) (hosted, unlisted); the same page is [`demo/2026-12-02_trustworthy-signals-demo.html`](demo/2026-12-02_trustworthy-signals-demo.html)
 
 In 147 of 6,897 real Amazon reviews (2.1%), the stars disagree with the words by two stars or more. A simple check on record counts would have caught the failed source in my Eidolon system, which its own collection reported as "ok". Neither result is a method; both are a first look at the data for the two parts of the topic note ([`docs/2026-12-01_phd-topic-note.pdf`](../../docs/2026-12-01_phd-topic-note.pdf)).
 
