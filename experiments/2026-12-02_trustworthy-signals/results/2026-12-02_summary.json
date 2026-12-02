@@ -1,0 +1,91 @@
+{
+ "dataset": {
+  "name": "Amazon Reviews 2023, Magazine Subscriptions",
+  "category_reviews": 70025,
+  "reviews": 6897,
+  "users": 1745,
+  "rule": "users with 3 or more reviews",
+  "duplicates_removed": 866,
+  "first": 1004125589000,
+  "last": 1677092930158
+ },
+ "flag_gap": 2.0,
+ "headline": {
+  "discrepant": 147,
+  "stars_above_words": 129,
+  "stars_below_words": 18,
+  "discrepant_users": 15,
+  "user_share_hist": {
+   "0": 1618,
+   "under half": 112,
+   "half or more": 15
+  }
+ },
+ "emotion_five_star": {
+  "words_agree": {
+   "anger": 0.0105,
+   "disgust": 0.009,
+   "fear": 0.0063,
+   "joy": 0.6311,
+   "neutral": 0.2305,
+   "sadness": 0.0271,
+   "surprise": 0.0855
+  },
+  "words_disagree": {
+   "anger": 0.0529,
+   "disgust": 0.0478,
+   "fear": 0.0404,
+   "joy": 0.1683,
+   "neutral": 0.3343,
+   "sadness": 0.1885,
+   "surprise": 0.1677
+  }
+ },
+ "negation": {
+  "with_negation": {
+   "reviews": 2006,
+   "word_list": 0.7876,
+   "vader_rules": 0.8081,
+   "model": 0.9093
+  },
+  "without_negation": {
+   "reviews": 4303,
+   "word_list": 0.9198,
+   "vader_rules": 0.9191,
+   "model": 0.9795
+  }
+ },
+ "experiment": {
+  "lambda": 10.0,
+  "global_mean": 4.0247,
+  "train_reviews": 68280,
+  "as_given": {
+   "rmse_all": 1.1015,
+   "n_all": 1745,
+   "rmse_consistent_targets": 1.1075,
+   "n_consistent_targets": 1699
+  },
+  "replace": {
+   "rmse_all": 1.1037,
+   "n_all": 1745,
+   "rmse_consistent_targets": 1.1085,
+   "n_consistent_targets": 1699
+  },
+  "drop": {
+   "rmse_all": 1.1027,
+   "n_all": 1745,
+   "rmse_consistent_targets": 1.1083,
+   "n_consistent_targets": 1699
+  },
+  "ci_replace_minus_given": [
+   -0.0005,
+   0.0048
+  ],
+  "ci_drop_minus_given": [
+   -0.0003,
+   0.0028
+  ]
+ },
+ "listed_cards": 769,
+ "held_back": 31
+}

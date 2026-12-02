@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trustworthy Signals demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research working model shown to a supervisor; calm, exact, every number traceable
+   IDEA an engineering datasheet for a measurement: each part opens with its finding, then the instrument, then the evidence
+   PICTURE Part 1: every real review as a dot, stars given (rows) against stars its words imply (across); flagged dots in red, live with the threshold. Part 2: sources x collections grid with the check's verdict beside the collection's own "ok"
+   COLOUR white ground, black ink, cobalt #1240e0 title strip and marks, pale #eef2ff zones, one red for flags; night #0a0d18
+   TYPE Space Grotesk 600 for headings and figures, Inter for text
+   LAYOUT laptop: finding across the top, dot field left (2/3), threshold and figures right; phone: title, picture, controls, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ecf8);--mute:light-dark(#4a5163,#a3abc2);--zone:light-dark(#eef2ff,#111830);--line:light-dark(#d3daef,#26304f);--co:light-dark(#1240e0,#7d97ff);--red:light-dark(#d1242f,#ff6b74);--amb:light-dark(#9a5b00,#f0b443);--ambz:light-dark(#fff3d6,#3a2a08);--redz:light-dark(#ffe3e5,#3d1219)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-n{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);margin:0}
+h2{font-size:clamp(24px,3.2vw,34px);margin:0 0 10px;max-width:30ch}
+h3{font-size:21px;margin:44px 0 8px;max-width:44ch}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--co)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:#1240e0;color:#fff;padding-block:28px 22px}
+.strip p{color:#dfe6ff;margin:8px 0 0}
+.strip nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px}
+.strip nav a{color:#fff;font-weight:500;text-decoration:none;border-bottom:2px solid #8fa8ff;padding:6px 0}
+.zone{background:var(--zone)}
+.lede{color:var(--mute)}
+.p1{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.fig{position:relative;min-height:360px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fig>canvas,.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.panel{border:1px solid var(--line);padding:18px;background:var(--bg)}
+.zone .panel{background:var(--bg)}
+label{font-weight:600;display:block;margin-bottom:6px}
+input[type=range]{width:100%;height:44px;accent-color:#1240e0;margin:0}
+.thr{font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin:16px 0 8px}
+.fig-n{font-size:clamp(26px,3vw,34px);display:block;font-variant-numeric:tabular-nums}
+.fig-l{font-size:14px;color:var(--mute);line-height:1.35;display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);padding:14px 16px;background:var(--bg)}
+.card .hd{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:14px;color:var(--mute);margin-bottom:6px}
+.stars{color:var(--ink);font-size:16px;letter-spacing:1px;white-space:nowrap}
+.words{white-space:nowrap}
+.card q{display:block;quotes:none;margin:0 0 8px}
+.card .ft{font-size:13px;color:var(--mute)}
+.read{font-size:14px;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.read b{color:var(--co)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+select,input[type=search],button{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);min-height:44px;padding:8px 12px}
+input[type=search]{flex:1 1 220px}
+button{cursor:pointer;font-weight:600;color:var(--co);border-color:var(--co)}
+:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.note{font-size:14px;color:var(--mute)}
+.bars{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:4px 12px;align-items:center;max-width:760px}
+.bars .t{height:12px;background:var(--line)}
+.bars .t i{display:block;height:100%}
+.bars .v{font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars .n{font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap}
+.grid td.c{text-align:right;white-space:nowrap;font-weight:600}
+.grid td.c small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.grid td.bad{background:var(--redz);color:var(--red)}
+.grid td.chk{background:var(--ambz);color:var(--amb)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.refs{font-size:14px;padding-left:1.4em}
+.refs li{margin-bottom:6px}
+dl{display:grid;grid-template-columns:12em minmax(0,1fr);gap:10px 20px;max-width:1000px}
+dt{font-weight:600}
+dd{margin:0}
+.tl{min-height:300px}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+@media(max-width:900px){.p1,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:8px}table{font-size:13px}th,td{padding:6px 4px}.fig{min-height:300px}}
+@media(prefers-reduced-motion:no-preference){.fig canvas{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header class="strip band"><div class="wrap">
+<h1>Trustworthy signals: a working model</h1>
+<p>For the PhD topic note “From Discrepant Users to Unreliable Sources” · Prashobh Paul, PhD scholar, Anurag University · prepared for Dr. Amarajyothi · December 2026</p>
+<nav><a href="#reviews">Part 1: ratings and reviews</a><a href="#sources">Part 2: sources behind AI answers</a><a href="#method">How it was done</a></nav>
+</div></header>
+
+<section class="band" id="reviews"><div class="wrap">
+<h2>Part 1. <span id="h-n">147</span> of <span id="h-tot">6,897</span> real reviews give stars that their own words do not support</h2>
+<p class="lede" id="p1-lede"></p>
+<div class="p1">
+  <div>
+    <div class="fig" id="dotfig" role="img" aria-label="Each review as a dot: stars given against the stars its words imply"><canvas id="dots"></canvas></div>
+    <p class="note" style="margin-top:8px">Each dot is one review. Rows: the stars the reviewer gave. Across: the stars the words imply, as read by a public sentiment model [12]. A review agrees when its dot sits under its own row number.</p>
+  </div>
+  <div class="panel">
+    <label for="thr">Flag a review when stars and words differ by at least</label>
+    <div class="thr"><span id="thr-v">2.0</span> stars</div>
+    <input type="range" id="thr" min="1" max="3" step="0.5" value="2" aria-describedby="thr-v">
+    <div class="figs">
+      <div><span class="fig-n" id="f-flag">0</span><span class="fig-l">reviews flagged (<span id="f-pct">0</span>)</span></div>
+      <div><span class="fig-n" id="f-up">0</span><span class="fig-l">stars higher than the words</span></div>
+      <div><span class="fig-n" id="f-down">0</span><span class="fig-l">stars lower than the words</span></div>
+      <div><span class="fig-n" id="f-users">0</span><span class="fig-l">reviewers with half or more of their reviews flagged</span></div>
+    </div>
+    <div class="key"><span><i class="dot" style="background:var(--co);opacity:.5"></i>stars and words agree</span><span><i class="dot" style="background:var(--red)"></i>flagged</span></div>
+    <p class="note" style="margin-top:12px">A flag marks a candidate, not a verdict. Deciding which signal to trust is what the discrepant-user method of [4] does; this page does not reproduce that method.</p>
+  </div>
+</div>
+
+<h3>Four flags, four different stories</h3>
+<p>Reading the flags one by one shows why a single number cannot settle them.</p>
+<div class="cards" id="discuss"></div>
+
+<h3>Browse the flagged reviews</h3>
+<div class="ctl">
+  <select id="dir" aria-label="Which flags to show"><option value="all">All flagged</option><option value="up">Stars higher than the words</option><option value="down">Stars lower than the words</option></select>
+  <input type="search" id="q" placeholder="Search the review text" aria-label="Search the review text">
+</div>
+<p class="note" id="list-n"></p>
+<div class="cards" id="list"></div>
+<div class="ctl"><button id="more" type="button">Show 10 more</button></div>
+
+<h3>Five-star reviews whose words disagree read as sad and surprised, not joyful</h3>
+<p>Average emotion in five-star reviews, from a public seven-emotion model [13], at the default flag of 2 stars. This uses all emotions rather than surprise alone, as the future work of [3] suggests.</p>
+<div class="key" style="margin-bottom:10px"><span><i class="dot" style="background:var(--co)"></i>words agree (<span id="n5a"></span> reviews)</span><span><i class="dot" style="background:var(--red)"></i>words disagree (<span id="n5d"></span> reviews)</span></div>
+<div class="bars" id="emo"></div>
+
+<h3>Negation trips up word counting more than it trips up the model</h3>
+<div class="two">
+  <div class="scroll"><table id="neg"></table>
+  <p class="note" style="margin-top:8px">Share of reviews where the method’s reading points the same way as the stars (1–2 stars negative, 4–5 positive; 3-star reviews left out). Stars can themselves be wrong, so no method can reach 100%.</p></div>
+  <div><p style="font-weight:600;margin-bottom:6px">Where the plain word list goes wrong</p><div id="negx"></div></div>
+</div>
+
+<h3>Simply believing the words does not improve rating prediction</h3>
+<div class="two">
+  <div class="scroll"><table id="exp"></table></div>
+  <div><p id="exp-read"></p><p class="note" id="exp-how"></p></div>
+</div>
+
+<h3>One reviewer over time</h3>
+<p>The time and sequence of reviews is the third item of future work in [3]. Pick any of the 40 most active reviewers.</p>
+<div class="ctl"><select id="who" aria-label="Reviewer"></select></div>
+<div class="fig tl" id="tlfig"><svg id="tl" role="img" aria-label="Stars given and stars implied by the words, over time"></svg></div>
+<div class="key"><span><i class="dot" style="background:var(--ink)"></i>stars given</span><span><i class="dot" style="border:2px solid var(--co)"></i>stars the words imply</span><span><i class="dot" style="background:var(--red)"></i>flagged gap</span></div>
+</div></section>
+
+<section class="band zone" id="sources"><div class="wrap">
+<h2>Part 2. The weekly collection reported “ok” for every source while the website returned nothing</h2>
+<p class="lede">The same question asked of the sources behind an AI system’s answers. These are the real collection records of my system Eidolon (eidolon.prashobhpaul.com), counted the same way at each point in its history.</p>
+<div class="scroll" style="margin-top:20px"><table class="grid" id="srcgrid"></table></div>
+<div class="two" style="margin-top:20px">
+  <div class="panel">
+    <label for="drop">Ask for a check when a source falls by at least</label>
+    <div class="thr"><span id="drop-v">20</span>%</div>
+    <input type="range" id="drop" min="5" max="60" step="5" value="20">
+    <p id="src-sum" style="margin-top:10px"></p>
+    <div class="key"><span><i class="dot" style="background:var(--red)"></i>unreliable: returned nothing</span><span><i class="dot" style="background:var(--amb)"></i>check: fell sharply</span></div>
+  </div>
+  <div><p><b>Why did GitHub fall?</b> The collection’s own notes say 24 public repositories were read on 26 Nov and 20 on 30 Nov: there were fewer public repositories, so this was not a fault. A useful check has to ask why a source fell, not only how far.</p>
+  <p>The rule here only counts records. It is a starting point for the question, not an answer to it.</p></div>
+</div>
+
+<h3>What losing the website cost</h3>
+<div class="two">
+  <div class="scroll"><table>
+    <thead><tr><th>Build</th><th class="r">Website records</th><th class="r">Recall at 5</th><th class="r">MRR</th></tr></thead>
+    <tbody>
+      <tr><td>A. As published, before the failure</td><td class="r">110</td><td class="r">1.00</td><td class="r">0.963</td></tr>
+      <tr><td>B. After the failure</td><td class="r">0</td><td class="r">0.83</td><td class="r">0.655</td></tr>
+      <tr><td>C. As B, with only the website restored</td><td class="r">110</td><td class="r">1.00</td><td class="r">0.963</td></tr>
+    </tbody></table>
+    <p class="note" style="margin-top:8px">Same code for all three builds, 18 test questions. Recall at 5: share of the expected sources found in the top five results. MRR: how high the first correct source ranks (1.0 means always first).</p></div>
+  <div><p>Four of the 18 test questions lost their source, including “What services does Prashobh offer?”, which found nothing at all. The quality check still passed, because both scores stayed above its minimums of 0.70 and 0.55.</p>
+  <p>The system checked its answers but did not notice that a source had become unreliable. Part 2 of the topic would judge the reliability of what each source says, the way [4] judges users, and test it on public benchmarks such as [7].</p></div>
+</div>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+<h2>How this was done, and its limits</h2>
+<dl>
+<dt>Data</dt><dd id="m-data"></dd>
+<dt>Text-implied stars</dt><dd>A public model trained to predict 1–5 stars from product-review text [12] reads the title and text of each review; the text-implied stars are the expected value of its five probabilities. It was trained on product reviews, possibly including Amazon’s, which may favour it in the negation comparison.</dd>
+<dt>Emotions</dt><dd>A public model giving probabilities for anger, disgust, fear, joy, neutral, sadness and surprise [13].</dd>
+<dt>Negation test</dt><dd>A review counts as negated when it contains not, no, never, nothing, hardly or a word ending in n’t. The plain word list adds up the word scores of the VADER lexicon with no rules; VADER with rules uses its own negation handling [14].</dd>
+<dt>Small experiment</dt><dd id="m-exp"></dd>
+<dt>Eidolon history</dt><dd>Record counts come from loading each historical state of the repository’s knowledge sources with the same pipeline code (commits dff1a90, f0d2aed, bde878d, 98e1cd5, 9d3b270). The “ok” is the status the collection wrote in its own manifest.</dd>
+<dt>Limits</dt><dd>One magazine category, one sentiment model and no hand-checked labels, so the flags are candidates. Part 2 is one small system about one person. Both are illustrations for discussion, not research results. Reviews are public data; contact details are removed from the text, and <span id="held"></span> flagged reviews with political content or crude language are counted but not shown in the list.</dd>
+</dl>
+<h3>References</h3>
+<ol class="refs">
+<li value="3">A. Aramanda, M. K. Swamy. Improve the serendipity in recommender systems. Proc. 2023 Pre-ICIS SIGDSA Symposium, paper 13.</li>
+<li value="4">A. Aramanda, S. Md Abdul, R. Vedala. Emotions in recommender systems for discrepant-users. Knowledge and Information Systems 67 (2025) 953–976. doi:10.1007/s10115-024-02307-z</li>
+<li value="7">J. Ouyang et al. HoH: A dynamic benchmark for evaluating the impact of outdated information on retrieval-augmented generation. Proc. ACL 2025.</li>
+<li value="11">Y. Hou, J. Li, Z. He, A. Yan, X. Chen, J. McAuley. Bridging language and items for retrieval and recommendation (Amazon Reviews 2023). arXiv:2403.03952, 2024.</li>
+<li value="12">NLP Town. bert-base-multilingual-uncased-sentiment. huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment</li>
+<li value="13">J. Hartmann. Emotion English DistilRoBERTa-base, 2022. huggingface.co/j-hartmann/emotion-english-distilroberta-base</li>
+<li value="14">C. J. Hutto, E. Gilbert. VADER: a parsimonious rule-based model for sentiment analysis of social media text. Proc. ICWSM 2014.</li>
+</ol>
+<p class="note">Reference numbers [3], [4] and [7] match the topic note. Every figure on this page is computed by two short scripts from the public data and from the repository history; I will be glad to share them.</p>
+</div></section>
+
+<span id="c-co" style="color:var(--co);display:none"></span><span id="c-red" style="color:var(--red);display:none"></span><span id="c-ink" style="color:var(--ink);display:none"></span><span id="c-line" style="color:var(--line);display:none"></span>
+<script>
+{
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const n0 = x => Number(x).toLocaleString("en-IN");
+const mon = ms => new Date(ms).toLocaleDateString("en-GB", {month: "short", year: "numeric"});
+const stars = s => "★".repeat(s) + "☆".repeat(5 - s);
+const EMO = ["anger", "disgust", "fear", "joy", "neutral", "sadness", "surprise"];
+const col = id => getComputedStyle($(id)).color;
+let thr = 2, shown = 10;
+
+const P = D.points, nU = Math.max(...P.map(p => p[2])) + 1;
+let seed = 42; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const jit = P.map(() => rnd());
+const ds = D.dataset;
+$("p1-lede").textContent = `${ds.name} [11]: all ${n0(ds.reviews)} reviews by the ${n0(ds.users)} reviewers who wrote three or more, ${mon(ds.first)} to ${mon(ds.last)}, after removing ${n0(ds.duplicates_removed)} repeated copies.`;
+$("h-tot").textContent = n0(P.length);
+
+function stats() {
+  let f = 0, up = 0, down = 0; const tot = new Array(nU).fill(0), fl = new Array(nU).fill(0);
+  for (const [s, t, u] of P) { tot[u]++; const g = s - t; if (Math.abs(g) >= thr) { f++; fl[u]++; g > 0 ? up++ : down++; } }
+  let users = 0; for (let i = 0; i < nU; i++) if (fl[i] / tot[i] >= 0.5) users++;
+  return {f, up, down, users};
+}
+
+const cv = $("dots"), fig = $("dotfig");
+function drawDots() {
+  const W = fig.clientWidth, H = fig.clientHeight, r = devicePixelRatio || 1;
+  cv.width = W * r; cv.height = H * r; const c = cv.getContext("2d"); c.scale(r, r); c.clearRect(0, 0, W, H);
+  const L = W < 520 ? 34 : 58, R = 14, T = 10, B = 40, rowH = (H - T - B) / 5;
+  const X = t => L + (t - 1) / 4 * (W - L - R), rad = W < 520 ? 1.7 : 2.3;
+  const co = col("c-co"), red = col("c-red"), ink = col("c-ink"), line = col("c-line");
+  c.font = "13px Inter, system-ui, sans-serif"; c.textBaseline = "middle";
+  for (let k = 0; k < 5; k++) {
+    const s = 5 - k, y0 = T + k * rowH;
+    c.fillStyle = line; c.fillRect(L, y0 + rowH - 1, W - L - R, 1);
+    c.fillStyle = ink; c.textAlign = "right"; c.fillText(W < 520 ? s + "★" : s + (s === 1 ? " star" : " stars"), L - 8, y0 + rowH / 2);
+    c.strokeStyle = co; c.globalAlpha = .6; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(X(s), y0 + 4); c.lineTo(X(s), y0 + rowH - 4); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+  }
+  c.textAlign = "center"; c.fillStyle = ink;
+  for (let t = 1; t <= 5; t++) c.fillText(String(t), X(t), H - B + 14);
+  c.fillText("stars the words imply", L + (W - L - R) / 2, H - 10);
+  for (const pass of [0, 1]) {
+    c.fillStyle = pass ? red : co; c.globalAlpha = pass ? .9 : .28;
+    P.forEach(([s, t], i) => {
+      if ((Math.abs(s - t) >= thr) !== !!pass) return;
+      const y = T + (5 - s) * rowH + 5 + jit[i] * (rowH - 10);
+      c.beginPath(); c.arc(X(t), y, rad, 0, 7); c.fill();
+    });
+  }
+  c.globalAlpha = 1;
+}
+const roDots = new ResizeObserver(drawDots); roDots.observe(fig);
+
+$("discuss").innerHTML = D.discuss.map(x => {
+  const read = {mismatch: "<b>Real mismatch.</b> The words say disappointed; the stars say five.",
+    other: "<b>About something else.</b> The stars rate the magazine; the words complain about delivery.",
+    other_low: "<b>About something else, the other way.</b> The words praise the magazine; one star punishes the billing.",
+    model: "<b>The model is wrong.</b> “Can’t beat this deal” is praise; the model read it as a complaint."}[x.k];
+  return `<div class="card"><div class="hd"><span class="stars">${stars(x.s)}</span><span class="words">words read as ${x.t.toFixed(1)} stars</span></div><q>${esc(x.x)}</q><div class="ft">${mon(x.d)}${x.v ? " · verified purchase" : ""}</div><div class="read">My reading: ${read}</div></div>`;
+}).join("");
+
+function card(x) {
+  const top = EMO.map((e, i) => [e, x.e[i]]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([e, v]) => `${e} ${Math.round(v * 100)}%`).join(", ");
+  return `<div class="card"><div class="hd"><span class="stars">${stars(x.s)}</span><span class="words">words read as ${x.t.toFixed(1)} stars</span><span>${esc(top)}</span></div><q>${esc(x.x)}</q><div class="ft">${esc(x.w)} · ${mon(x.d)}${x.v ? " · verified purchase" : ""}</div></div>`;
+}
+function drawList() {
+  const dir = $("dir").value, q = $("q").value.trim().toLowerCase();
+  const rows = D.cards.filter(x => { const g = x.s - x.t; return Math.abs(g) >= thr && (dir === "all" || (dir === "up" ? g > 0 : g < 0)) && (!q || x.x.toLowerCase().includes(q)); })
+    .sort((a, b) => Math.abs(b.s - b.t) - Math.abs(a.s - a.t));
+  $("list").innerHTML = rows.slice(0, shown).map(card).join("") || `<p class="note">No flagged review matches. Try a lower threshold or a different word.</p>`;
+  $("list-n").textContent = `${n0(rows.length)} reviews match; showing ${Math.min(shown, rows.length)}, largest gap first.`;
+  $("more").hidden = shown >= rows.length;
+}
+$("more").addEventListener("click", () => { shown += 10; drawList(); });
+$("dir").addEventListener("change", () => { shown = 10; drawList(); });
+$("q").addEventListener("input", () => { shown = 10; drawList(); });
+$("held").textContent = D.held_back;
+
+{
+  const a = D.emotion.five_star_consistent, d = D.emotion.five_star_discrepant;
+  let na = 0, nd = 0; for (const [s, t] of P) if (s === 5) Math.abs(s - t) >= 2 ? nd++ : na++;
+  $("n5a").textContent = n0(na); $("n5d").textContent = n0(nd);
+  const mx = Math.max(...EMO.map(e => Math.max(a[e], d[e])));
+  $("emo").innerHTML = EMO.map(e => `<span class="n">${e}</span><span class="t"><i style="width:${a[e] / mx * 100}%;background:var(--co)"></i></span><span class="v">${Math.round(a[e] * 100)}%</span><span></span><span class="t"><i style="width:${d[e] / mx * 100}%;background:var(--red)"></i></span><span class="v">${Math.round(d[e] * 100)}%</span>`).join("");
+}
+
+{
+  const s = D.negation.stats, w = s.with_negation, o = s.without_negation, pc = v => (v * 100).toFixed(1) + "%";
+  $("neg").innerHTML = `<thead><tr><th>Method</th><th class="r">With negation<br>(${n0(w.reviews)})</th><th class="r">Without<br>(${n0(o.reviews)})</th><th class="r">Drop</th></tr></thead><tbody>` +
+    [["Plain word list, no rules", "word_list"], ["Word list with negation rules (VADER)", "vader_rules"], ["Model reading of the whole review", "model"]]
+      .map(([l, k]) => `<tr><td>${l}</td><td class="r">${pc(w[k])}</td><td class="r">${pc(o[k])}</td><td class="r">${((o[k] - w[k]) * 100).toFixed(1)} pts</td></tr>`).join("") + "</tbody>";
+  $("negx").innerHTML = D.negation.examples.map(x => `<div class="card" style="margin-bottom:10px"><div class="hd"><span class="stars">${stars(x.rating)}</span><span>word list: ${x.word_list > 0 ? "positive" : "negative"} · model: ${x.text_stars.toFixed(1)} stars</span></div><q>${esc(x.text)}</q></div>`).join("");
+}
+
+{
+  const e = D.experiment, f = v => v.toFixed(4), ci = c => `${c[0] >= 0 ? "+" : "−"}${Math.abs(c[0]).toFixed(4)} to +${c[1].toFixed(4)}`;
+  $("exp").innerHTML = `<thead><tr><th>Past ratings used</th><th class="r">Error (RMSE)</th><th class="r">Change, 95% interval</th></tr></thead><tbody>
+    <tr><td>As given</td><td class="r">${f(e.as_given.rmse_all)}</td><td class="r">baseline</td></tr>
+    <tr><td>Flagged ones replaced by the words’ stars</td><td class="r">${f(e.replace.rmse_all)}</td><td class="r">${ci(e.ci_replace_minus_given)}</td></tr>
+    <tr><td>Flagged ones left out</td><td class="r">${f(e.drop.rmse_all)}</td><td class="r">${ci(e.ci_drop_minus_given)}</td></tr></tbody>`;
+  $("exp-read").textContent = `Both simple fixes leave the error slightly higher, and both intervals include zero: no measurable gain. Trusting the words over the stars is not enough by itself; deciding which signal to trust, and when, is the research problem.`;
+  $("exp-how").textContent = `For each of the ${n0(e.as_given.n_all)} reviewers, the latest rating is predicted from earlier data with a standard baseline: overall mean (${e.global_mean.toFixed(2)}) plus a reviewer bias plus a magazine bias, shrinkage λ = ${e.lambda} fixed in advance. Magazine biases use the other ${n0(e.train_reviews)} reviews in the category. Intervals by paired bootstrap over reviewers, 2,000 resamples.`;
+  $("m-exp").textContent = $("exp-how").textContent + " Flags at 2 stars.";
+}
+$("m-data").textContent = `${ds.name} [11], ${n0(ds.category_reviews)} reviews after removing repeated copies; ${n0(ds.reviews)} reviews by ${n0(ds.users)} reviewers with three or more reviews are scored. Public, anonymised reviewer IDs are replaced by “Reviewer 1”, “Reviewer 2” and so on.`;
+
+const names = Object.keys(D.timelines);
+$("who").innerHTML = names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+let best = names[0], bg = -1;
+for (const n of names) for (const x of D.timelines[n]) if (Math.abs(x.rating - x.text_stars) > bg) { bg = Math.abs(x.rating - x.text_stars); best = n; }
+$("who").value = best;
+for (const o of $("who").options) o.textContent = `${o.value} · ${D.timelines[o.value].length} reviews`;
+const tl = $("tl"), tlf = $("tlfig");
+function drawTl() {
+  const W = tlf.clientWidth, H = tlf.clientHeight, L = 44, R = 16, T = 16, B = 34, xs = D.timelines[$("who").value];
+  const t0 = xs[0].date, t1 = Math.max(xs[xs.length - 1].date, t0 + 864e5);
+  const X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = v => T + (5 - v) / 4 * (H - T - B);
+  let g = "";
+  for (let v = 1; v <= 5; v++) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 10}" y="${Y(v) + 4}" text-anchor="end">${v}★</text>`;
+  const y0 = new Date(t0).getFullYear(), y1 = new Date(t1).getFullYear(), step = Math.max(1, Math.ceil((y1 - y0 + 1) / (W < 520 ? 4 : 8)));
+  for (let y = y0; y <= y1; y += step) { const t = Date.UTC(y, 0, 1); if (t >= t0 && t <= t1) g += `<text x="${X(t)}" y="${H - 10}" text-anchor="middle">${y}</text>`; }
+  if (y0 === y1 || g.indexOf("text-anchor=\"middle\"") < 0) g += `<text x="${L}" y="${H - 10}">${mon(t0)}</text><text x="${W - R}" y="${H - 10}" text-anchor="end">${mon(t1)}</text>`;
+  for (const x of xs) {
+    const a = X(x.date), f = Math.abs(x.rating - x.text_stars) >= thr;
+    g += `<line x1="${a}" x2="${a}" y1="${Y(x.rating)}" y2="${Y(x.text_stars)}" stroke="${f ? "var(--red)" : "var(--line)"}" stroke-width="${f ? 3 : 2}"/>`;
+    g += `<circle cx="${a}" cy="${Y(x.text_stars)}" r="5" fill="var(--bg)" stroke="var(--co)" stroke-width="2"/><circle cx="${a}" cy="${Y(x.rating)}" r="4.5" fill="${f ? "var(--red)" : "var(--ink)"}"/>`;
+  }
+  tl.setAttribute("viewBox", `0 0 ${W} ${H}`); tl.innerHTML = g;
+}
+const roTl = new ResizeObserver(drawTl); roTl.observe(tlf);
+$("who").addEventListener("change", drawTl);
+
+const SRC = [["website", "Website", "website"], ["github", "GitHub", "github_code"], ["youtube", "YouTube", "youtube"], ["linkedin", "LinkedIn", "linkedin"], ["document", "Documents and resume", null], ["canon", "Curated answers", null], ["profile", "Profile", null]];
+let drop = 20;
+function drawSrc() {
+  const S = D.sources, flags = [];
+  let h = `<thead><tr><th>Source</th>${S.map(s => `<th class="r">${s.label.split(" · ").map(esc).join("<br>")}</th>`).join("")}</tr></thead><tbody>`;
+  for (const [k, name, mk] of SRC) {
+    h += `<tr><td>${name}</td>`;
+    S.forEach((s, i) => {
+      const v = s.records[k], p = i ? S[i - 1].records[k] : undefined; let cls = "", note = "";
+      if (v === undefined) { h += `<td class="c"><small>not yet a source</small></td>`; return; }
+      if (p > 0 && v === 0) { cls = "bad"; note = "unreliable"; flags.push(`${name} on ${s.label.split(" · ")[0]} (${p} → 0 records, unreliable)`); }
+      else if (p > 0 && (p - v) / p * 100 >= drop) { cls = "chk"; note = `check: −${Math.round((p - v) / p * 100)}%`; flags.push(`${name} on ${s.label.split(" · ")[0]} (${p} → ${v}, −${Math.round((p - v) / p * 100)}%, check)`); }
+      const st = mk && s.status[mk] ? `collection: ${s.status[mk]}` : "";
+      h += `<td class="c ${cls}">${n0(v)}<small>${[note, st].filter(Boolean).join(" · ") || "&nbsp;"}</small></td>`;
+    });
+    h += "</tr>";
+  }
+  $("srcgrid").innerHTML = h + "</tbody>";
+  $("src-sum").textContent = flags.length ? `At ${drop}%, the check flags: ` + flags.join("; ") + ". The collection itself said “ok” each time." : `At ${drop}%, the check flags nothing except a source that returned no records.`;
+}
+$("drop").addEventListener("input", e => { drop = +e.target.value; $("drop-v").textContent = drop; drawSrc(); });
+
+function update() {
+  const s = stats();
+  $("thr-v").textContent = thr.toFixed(1);
+  $("h-n").textContent = n0(s.f); $("f-flag").textContent = n0(s.f); $("f-pct").textContent = (s.f / P.length * 100).toFixed(1) + "%";
+  $("f-up").textContent = n0(s.up); $("f-down").textContent = n0(s.down); $("f-users").textContent = n0(s.users);
+  drawDots(); drawList(); drawTl();
+}
+$("thr").addEventListener("input", e => { thr = +e.target.value; shown = 10; update(); });
+const moTheme = new MutationObserver(() => { drawDots(); }); moTheme.observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawDots);
+update(); drawSrc();
+}
+</script>
+</body>
+</html>

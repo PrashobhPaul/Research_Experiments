@@ -1,0 +1,19 @@
+# Downloaded and intermediate data: produced again by each experiment's scripts
+experiments/*/data/*
+!experiments/*/data/README.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Model and tool caches
+.cache/
+huggingface/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

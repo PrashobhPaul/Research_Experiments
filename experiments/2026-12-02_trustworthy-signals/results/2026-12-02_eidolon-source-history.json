@@ -1,0 +1,238 @@
+[
+ {
+  "commit": "dff1a90",
+  "when": "2026-11-24T16:50:53+00:00|Prashobh Paul|Rebuild as a personal Knowledge Fabric + Knowledge Factory",
+  "records": {
+   "document": 53,
+   "profile": 39,
+   "website": 110,
+   "youtube": 100,
+   "github": 32
+  },
+  "status": {
+   "website": "ok"
+  },
+  "synced": {
+   "website": "2026-11-24T16:21:02+00:00"
+  },
+  "first_note": {
+   "website": "resume download failed https://prashobhpaul.github.io/Digital_Card/Prashobh_Paul_Resume.pdf: HTTPSConnectionPool(host='prashobhpaul.github.io', port=443): Max retries exceeded with url: /Digital_Card/Prashobh_Paul_Resume.pdf (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+  }
+ },
+ {
+  "commit": "60944f7",
+  "when": "2026-11-24T19:46:51+00:00|Prashobh Paul|Add LinkedIn as a source: posts, events, credentials from the official export",
+  "records": {
+   "document": 53,
+   "profile": 41,
+   "website": 110,
+   "youtube": 100,
+   "github": 32,
+   "linkedin": 2
+  },
+  "status": {
+   "website": "ok",
+   "linkedin": "ok"
+  },
+  "synced": {
+   "website": "2026-11-24T16:21:02+00:00",
+   "linkedin": "2026-11-24T19:44:47+00:00"
+  },
+  "first_note": {
+   "website": "resume download failed https://prashobhpaul.github.io/Digital_Card/Prashobh_Paul_Resume.pdf: HTTPSConnectionPool(host='prashobhpaul.github.io', port=443): Max retries exceeded with url: /Digital_Card/Prashobh_Paul_Resume.pdf (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))",
+   "linkedin": "2 posts \u00b7 0 events \u00b7 0 profile extras"
+  }
+ },
+ {
+  "commit": "b63dfba",
+  "when": "2026-11-26T02:24:46+05:30|Prashobh Paul|Proof you can touch: code, diagrams, try/download, 912 coverage questions, five languages (#15)",
+  "records": {
+   "document": 142,
+   "profile": 41,
+   "canon": 62,
+   "website": 110,
+   "youtube": 109,
+   "github": 288,
+   "linkedin": 2
+  },
+  "status": {
+   "website": "ok",
+   "linkedin": "ok",
+   "github_code": "ok"
+  },
+  "synced": {
+   "website": "2026-11-24T16:21:02+00:00",
+   "linkedin": "2026-11-24T19:44:47+00:00",
+   "github_code": "2026-11-25T20:34:22+00:00"
+  },
+  "first_note": {
+   "website": "resume download failed https://prashobhpaul.github.io/Digital_Card/Prashobh_Paul_Resume.pdf: HTTPSConnectionPool(host='prashobhpaul.github.io', port=443): Max retries exceeded with url: /Digital_Card/Prashobh_Paul_Resume.pdf (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))",
+   "linkedin": "2 posts \u00b7 0 events \u00b7 0 profile extras",
+   "github_code": "worldcup2026fifa: not public, skipped"
+  }
+ },
+ {
+  "commit": "f0d2aed",
+  "when": "2026-11-26T04:54:03+00:00|knowledge-factory[bot]|factory: refresh knowledge sources",
+  "records": {
+   "document": 142,
+   "profile": 41,
+   "canon": 62,
+   "website": 110,
+   "youtube": 112,
+   "github": 288,
+   "linkedin": 2
+  },
+  "status": {
+   "website": "ok",
+   "linkedin": "ok",
+   "github_code": "ok",
+   "youtube": "ok"
+  },
+  "synced": {
+   "website": "2026-11-24T16:21:02+00:00",
+   "linkedin": "2026-11-24T19:44:47+00:00",
+   "github_code": "2026-11-25T20:34:22+00:00",
+   "youtube": "2026-11-26T04:53:59+00:00"
+  },
+  "first_note": {
+   "website": "resume download failed https://prashobhpaul.github.io/Digital_Card/Prashobh_Paul_Resume.pdf: HTTPSConnectionPool(host='prashobhpaul.github.io', port=443): Max retries exceeded with url: /Digital_Card/Prashobh_Paul_Resume.pdf (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))",
+   "linkedin": "2 posts \u00b7 0 events \u00b7 0 profile extras",
+   "github_code": "worldcup2026fifa: not public, skipped",
+   "youtube": "rss: 15 recent uploads"
+  }
+ },
+ {
+  "commit": "bde878d",
+  "when": "2026-11-30T16:08:43+05:30|Prashobh Paul|Publish the built site to eidolon.prashobhpaul.com via the public eidolon-site repository (#26)",
+  "records": {
+   "document": 205,
+   "profile": 41,
+   "canon": 299,
+   "website": 110,
+   "youtube": 114,
+   "github": 288,
+   "linkedin": 2
+  },
+  "status": {
+   "website": "ok",
+   "linkedin": "ok",
+   "github_code": "ok",
+   "youtube": "ok"
+  },
+  "synced": {
+   "website": "2026-11-24T16:21:02+00:00",
+   "linkedin": "2026-11-24T19:44:47+00:00",
+   "github_code": "2026-11-25T20:34:22+00:00",
+   "youtube": "2026-11-26T04:53:59+00:00"
+  },
+  "first_note": {
+   "website": "resume download failed https://prashobhpaul.github.io/Digital_Card/Prashobh_Paul_Resume.pdf: HTTPSConnectionPool(host='prashobhpaul.github.io', port=443): Max retries exceeded with url: /Digital_Card/Prashobh_Paul_Resume.pdf (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))",
+   "linkedin": "2 posts \u00b7 0 events \u00b7 0 profile extras",
+   "github_code": "worldcup2026fifa: not public, skipped",
+   "youtube": "rss: 15 recent uploads"
+  }
+ },
+ {
+  "commit": "98e1cd5",
+  "when": "2026-11-30T11:39:52+00:00|knowledge-factory[bot]|factory: refresh knowledge sources",
+  "records": {
+   "document": 205,
+   "profile": 41,
+   "canon": 299,
+   "website": 0,
+   "youtube": 122,
+   "github": 208,
+   "linkedin": 2
+  },
+  "status": {
+   "website": "ok",
+   "linkedin": "ok",
+   "github_code": "ok",
+   "youtube": "ok",
+   "github": "ok"
+  },
+  "synced": {
+   "website": "2026-11-30T11:38:59+00:00",
+   "linkedin": "2026-11-30T11:39:45+00:00",
+   "github_code": "2026-11-30T11:39:45+00:00",
+   "youtube": "2026-11-30T11:39:27+00:00",
+   "github": "2026-11-30T11:39:33+00:00"
+  },
+  "first_note": {
+   "website": "skip https://www.prashobhpaul.com/index.html: 404 Client Error: Not Found for url: https://www.prashobhpaul.com/index.html",
+   "linkedin": "2 posts \u00b7 0 events \u00b7 0 profile extras",
+   "github_code": "20 public repositories mined: 54 code excerpts, 132 README sections, 5 images",
+   "youtube": "extra: @Phoenix007Super: channel UCDiTeaRkF4zE4bTfr4TcHpw, 8 uploads in its feed",
+   "github": "22 repositories (18 with README)"
+  }
+ },
+ {
+  "commit": "9d3b270",
+  "when": "2026-11-30T17:46:07+05:30|Prashobh Paul|Website sync never erases what it has learned; restore the answers it lost",
+  "records": {
+   "document": 205,
+   "profile": 41,
+   "canon": 299,
+   "website": 110,
+   "youtube": 122,
+   "github": 208,
+   "linkedin": 2
+  },
+  "status": {
+   "website": "ok",
+   "linkedin": "ok",
+   "github_code": "ok",
+   "youtube": "ok",
+   "github": "ok"
+  },
+  "synced": {
+   "website": "2026-11-24T16:21:02+00:00",
+   "linkedin": "2026-11-30T11:39:45+00:00",
+   "github_code": "2026-11-30T11:39:45+00:00",
+   "youtube": "2026-11-30T11:39:27+00:00",
+   "github": "2026-11-30T11:39:33+00:00"
+  },
+  "first_note": {
+   "website": "resume download failed https://prashobhpaul.github.io/Digital_Card/Prashobh_Paul_Resume.pdf: HTTPSConnectionPool(host='prashobhpaul.github.io', port=443): Max retries exceeded with url: /Digital_Card/Prashobh_Paul_Resume.pdf (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))",
+   "linkedin": "2 posts \u00b7 0 events \u00b7 0 profile extras",
+   "github_code": "20 public repositories mined: 54 code excerpts, 132 README sections, 5 images",
+   "youtube": "extra: @Phoenix007Super: channel UCDiTeaRkF4zE4bTfr4TcHpw, 8 uploads in its feed",
+   "github": "22 repositories (18 with README)"
+  }
+ },
+ {
+  "commit": "15ee8ab",
+  "when": "2026-11-30T20:51:48+05:30|Claude|Stop citing private repositories; read the rebuilt site; keep build repos out",
+  "records": {
+   "document": 205,
+   "profile": 41,
+   "canon": 299,
+   "website": 380,
+   "youtube": 122,
+   "github": 204,
+   "linkedin": 2
+  },
+  "status": {
+   "website": "ok",
+   "linkedin": "ok",
+   "github_code": "ok",
+   "youtube": "ok",
+   "github": "ok"
+  },
+  "synced": {
+   "website": "2026-11-30T15:11:31+00:00",
+   "linkedin": "2026-11-30T11:39:45+00:00",
+   "github_code": "2026-11-30T11:39:45+00:00",
+   "youtube": "2026-11-30T11:39:27+00:00",
+   "github": "2026-11-30T11:39:33+00:00"
+  },
+  "first_note": {
+   "website": "no assistant Q&A found on the site this time; kept the 71 saved",
+   "linkedin": "2 posts \u00b7 0 events \u00b7 0 profile extras",
+   "github_code": "20 public repositories mined: 54 code excerpts, 132 README sections, 5 images",
+   "youtube": "extra: @Phoenix007Super: channel UCDiTeaRkF4zE4bTfr4TcHpw, 8 uploads in its feed",
+   "github": "22 repositories (18 with README)"
+  }
+ }
+]
